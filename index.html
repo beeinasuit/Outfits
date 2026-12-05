@@ -14,10 +14,9 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Display font is optional: loads non-blocking and the CSS falls back to system rounded fonts when offline. -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" media="print" onload="this.media='all'">
+  <!-- Display font is bundled (fonts/), so no font server is ever contacted. -->
+  <link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/fonts.css">
   <link rel="stylesheet" href="styles/app.css">
   <link rel="stylesheet" href="styles/today.css">
   <link rel="stylesheet" href="styles/extra.css">
