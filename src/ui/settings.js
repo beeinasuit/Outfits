@@ -7,6 +7,7 @@ import { data, setSetting, reload, removeDemo, loadDemo, demoCount, realCount, r
 import { describeTaste } from '../engine/taste.js';
 import { makeProfile } from '../model.js';
 import * as store from '../store.js';
+import { isNative, nativeShareTextFile } from '../native.js';
 import { shakeSupported, requestShakePermission } from './fx.js';
 
 export const APP_VERSION = '1.1.0';
@@ -22,7 +23,11 @@ export function mount(root, { navigate }) {
   async function backup() {
     try {
       const blob = await store.exportBackup();
-      download(blob, store.backupFileName());
+      if (isNative()) {
+        // Downloads don't work in the iOS web view: write to the cache folder and open the share sheet instead.
+        const how = await nativeShareTextFile(store.backupFileName(), await blob.text(), 'Fit Machine backup');
+        if (how === 'cancelled') return;
+      } else download(blob, store.backupFileName());
       await setSetting({ lastBackup: new Date().toISOString() });
       toast(`Backup saved (${Math.max(1, Math.round(blob.size / 1024))} KB). Keep it somewhere safe.`);
     } catch (e) { console.warn(e); toast('Couldn’t make a backup: ' + (e.message || e), { tone: 'warn' }); }

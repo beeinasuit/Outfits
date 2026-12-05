@@ -1,0 +1,16 @@
+{
+  "appId": "com.beeinasuit.fitmachine",
+  "appName": "Fit Machine",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#f7f0e1"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": false,
+      "backgroundColor": "#ff5a3c",
+      "showSpinner": false
+    }
+  }
+}

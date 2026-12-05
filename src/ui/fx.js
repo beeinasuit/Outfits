@@ -1,11 +1,13 @@
 // Juice: haptics, confetti, count-up, shake detection, score verdicts.
 import { rand, pick } from './dom.js';
+import { nativeHaptic } from '../native.js';
 
 export const prefs = { haptics: true };
 export const reduced = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 export function buzz(pattern = 10) {
   if (!prefs.haptics) return;
+  if (nativeHaptic(pattern)) return;
   try { navigator.vibrate && navigator.vibrate(pattern); } catch { /* ignore */ }
 }
 

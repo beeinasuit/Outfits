@@ -14,6 +14,7 @@ import { mount as looks } from './ui/looks.js';
 import { mount as settings } from './ui/settings.js';
 import { mount as check } from './ui/check.js';
 import { setSetting } from './ui/data.js';
+import { nativeHideSplash, isNative } from './native.js';
 
 const ROUTES = { today, closet, snap, looks, settings, battle, plan, profile, check };
 const ALIASES = { spin: 'today' };
@@ -84,6 +85,8 @@ async function boot() {
     navigator.serviceWorker.register('sw.js').catch((e) => console.warn('SW registration failed', e));
   }
   document.documentElement.dataset.ready = '1';
+  if (isNative()) { try { navigator.storage?.persist?.().catch(() => {}); } catch { /* ignore */ } }
+  nativeHideSplash();
 }
 
 boot();
