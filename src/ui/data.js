@@ -3,6 +3,7 @@ import * as store from '../store.js';
 import { makeItem, makeProfile, makeOccasion, needsWash, OCCASIONS, COLOR_FAMILIES, todayISO } from '../model.js';
 import { learnTaste } from '../engine/taste.js';
 import { prefs } from './fx.js';
+import { nativeStatusBar } from '../native.js';
 
 export const data = { items: [], feedback: {}, records: [], settings: {}, events: [], checks: [], taste: null, ready: false };
 const listeners = new Set();
@@ -25,6 +26,7 @@ export function applyTheme() {
   const meta = document.querySelector('meta[name="theme-color"]');
   const dark = t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
   if (meta) meta.setAttribute('content', dark ? '#17141f' : '#f7f0e1');
+  nativeStatusBar(t);
 }
 
 export async function setSetting(partial) {
