@@ -74,7 +74,7 @@ Every answer is None: no violence, sexual content, profanity or crude humor, hor
 ## App Privacy: Data Not Collected
 Fit Machine does not collect data. The closet, outfits, ratings, settings and every photo (clothes, mirror checks, the optional selfie) are stored only on the device and analyzed on the device. There is no account, no analytics, no crash reporting, no ads and no third-party SDK, and the developer runs no server that could receive anything. The optional weather feature asks for location while the app is in use, rounds it to two decimals (about a mile), and the phone sends only that to the Open-Meteo weather service directly; it is not saved, not linked to the user, and the developer never receives it. Because the data is not collected by the developer and is not stored or linked to identity, "Data Not Collected" matches Apple's definition (see IOS.md for the optional, more cautious "Coarse Location, not linked, App Functionality" declaration if you prefer it).
 
-Heads up for the privacy answers and the policy: index.html loads the display font (Bricolage Grotesque) from Google Fonts when the device is online, which exposes the device's IP address to Google. privacy.html already discloses this. Recommendation: self-host the font (bundle the woff2 and drop the googleapis/gstatic links and preconnects) so the app makes no third-party requests except the optional weather lookup, and update the Fonts section of privacy.html.
+The display font (Bricolage Grotesque) is bundled in the app, so no font server is contacted.
 
 ## URLs
 - Support URL: https://github.com/beeinasuit/Outfits/issues
@@ -89,7 +89,7 @@ Try it in 30 seconds:
 2. On Today, tap Shuffle to build and score outfits. Tap a piece, then Suggest, to see swap scores.
 3. Tap "Rate what I'm wearing" (Rate my fit) and choose any photo of a person in the photo library or camera. Follow the steps to a score. Wedding plus a graphic tee shows the roast; "Go easy on me" turns it off.
 
-Why this is more than a website: it works fully offline from the bundled app; it uses the camera and photo library; photo cutouts, background removal, and color and skin analysis run on-device; it uses native haptics, status bar and splash integration; and it uses the iOS share sheet to save backups to Files or AirDrop. All data stays on the device. The only network request is the optional weather lookup (rounded coordinates to api.open-meteo.com) plus the display font from Google Fonts when online.
+Why this is more than a website: it works fully offline from the bundled app; it uses the camera and photo library; photo cutouts, background removal, and color and skin analysis run on-device; it uses native haptics, status bar and splash integration; and it uses the iOS share sheet to save backups to Files or AirDrop. All data stays on the device. The only network request is the optional weather lookup (rounded coordinates to api.open-meteo.com).
 
 ## What's New in 1.0
 Hello, world! Fit Machine 1.0 is here: snap your clothes, get scored outfits from your real closet, swap one piece and see the score, rate what you're wearing (with an optional roast), battle outfits so it learns your taste, find colors that suit you, and keep laundry straight. Everything stays on your phone.

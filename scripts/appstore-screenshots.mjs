@@ -67,6 +67,8 @@ async function newPage(browser) {
   await page.waitForSelector('.onboard');
   await page.getByRole('button', { name: 'Try with a sample closet' }).click();
   await page.waitForSelector('.fm-piece[data-item]');
+  // Store screenshots show the app as a user's own closet, so hide the "Sample closet" banner.
+  await page.addStyleTag({ content: '.demo-banner { display: none !important; }' });
   await page.evaluate(() => document.fonts.ready);
   await settleToday(page);
   await page.evaluate(async () => { const d = await import('./src/ui/data.js'); await d.setSetting({ theme: 'light' }); });
